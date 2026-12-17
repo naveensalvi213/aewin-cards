@@ -83,7 +83,7 @@ function shell(){
   $('locSel').innerHTML = `<option value="-1">${T('Alle Standorte','All locations')}</option>` + ST.locations.map((l, i) => `<option value="${i}">${esc(l.name)}</option>`).join('');
   $('locSel').value = ST.loc; $('shopLoc').textContent = ST.loc < 0 ? T('Alle Standorte','All locations') : ST.locations[ST.loc].name;
   $('locSel').onchange = e => { ST.loc = +e.target.value; save(); shell(); rerender(); };
-  $('planBox').innerHTML = `<b>Pro · ${T('Testphase','Trial')}</b>${T('Noch 24 von 30 Tagen gratis.','24 of 30 free days left.')}<div class="bar"><i></i></div><a href="signup.html?plan=pro" data-cta="signup:pro" style="color:var(--tx);font-weight:500">${T('Plan wählen →','Choose a plan →')}</a>`;
+  $('planBox').innerHTML = `<b>Pro · ${T('Testphase','Trial')}</b>${T('Noch 24 von 30 Tagen gratis.','24 of 30 free days left.')}<div class="bar"><i></i></div><a href="https://wa.me/919358795758?text=Hi%20Aewin%20Automates!%20I%27m%20interested%20in%20upgrading%20to%20a%20paid%20plan%20from%20the%20Live%20Demo." target="_blank" rel="noopener" data-cta="signup:pro" style="color:var(--tx);font-weight:500">${T('Plan auf WhatsApp wählen →','Choose a plan on WhatsApp →')}</a>`;
 }
 
 /* ---------- charts ---------- */

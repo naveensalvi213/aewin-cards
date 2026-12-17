@@ -137,6 +137,30 @@ cmpLabels(); onLang.push(cmpLabels);
   document.querySelectorAll('.tile,.spot').forEach(t => t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
   applyStatic(); onLang.forEach(f => f()); i18nInit();
   if (document.fonts) document.fonts.ready.then(() => onLang.forEach(f => f()));
+  /* Route pricing tier payment CTAs dynamically to Neo's WhatsApp with selected billing & price */
+  const syncWaPlans = () => {
+    const yearlyBtn = document.querySelector('#jelly button[data-y="1"]');
+    const isYearly = yearlyBtn ? yearlyBtn.getAttribute('aria-pressed') === 'true' : true;
+    const cycle = isYearly ? 'Yearly' : 'Monthly';
+    document.querySelectorAll('.tier[data-plan]').forEach(card => {
+      const planRaw = (card.dataset.plan || '').trim();
+      const planName = planRaw.charAt(0).toUpperCase() + planRaw.slice(1);
+      const prEl = card.querySelector('.pr');
+      const priceText = prEl ? prEl.textContent.replace(/\s+/g, ' ').trim() : '';
+      const msg = `Hi Aewin Automates! I'm interested in the ${planName} plan (${cycle}${priceText ? ' · ' + priceText : ''}) and would like to proceed with payment and setup.`;
+      const waHref = 'https://wa.me/919358795758?text=' + encodeURIComponent(msg);
+      card.querySelectorAll('a.btn').forEach(btn => {
+        btn.href = waHref;
+        btn.target = '_blank';
+        btn.rel = 'noopener';
+      });
+    });
+  };
+  syncWaPlans();
+  const jelly = $('jelly');
+  if (jelly) jelly.addEventListener('click', () => setTimeout(syncWaPlans, 60));
+  const curSel = $('prCurSel');
+  if (curSel) curSel.addEventListener('change', () => setTimeout(syncWaPlans, 60));
 }
 const onTheme = [];
 const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();

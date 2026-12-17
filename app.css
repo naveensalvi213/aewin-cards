@@ -2662,3 +2662,12 @@ body.dash .bs-printhd{display:none}
   body.dash.bs-printing .bs-tbl,body.dash.bs-printing .bs-rank{break-before:auto}
 }
 @media print{html:has(body.bs-printing),body.dash.bs-printing .a-shell,body.dash.bs-printing .a-main,body.dash.bs-printing #main{background:#fff !important}}
+
+/* Shared top site navbar inside Live Demo (app.html) */
+body.dash .a-shell{padding-top:82px;height:100dvh}
+body.dash .a-wrap{height:100%}
+body.dash .msheet{z-index:80}
+@media (max-width:820px){
+  body.dash .a-shell{padding-top:78px;height:auto}
+  body.dash .a-top{position:static;padding-top:12px}
+}
