@@ -29,7 +29,7 @@
         var el = document.createElement('div'); el.className = 'rc-offer'; el.setAttribute('role', 'status');
         el.innerHTML = '<span class="rc-of-t"><b>' + esc(tf('{0} % Rabatt für {1} Monate', '{0} % off for {1} months', [d.discount, d.months])) + '</b><small>'
           + esc(tf('Empfohlen von {0}', 'Recommended by {0}', [d.name])) + ' · ' + esc(d.code) + '</small></span>'
-          + '<a href="/signup?partner=' + encodeURIComponent(d.code) + '">' + esc(tr('30 Tage gratis starten →', 'Start 30 days free →')) + '</a>'
+          + '<a href="signup.html?partner=' + encodeURIComponent(d.code) + '">' + esc(tr('30 Tage gratis starten →', 'Start 30 days free →')) + '</a>'
           + '<button type="button" aria-label="' + esc(tr('Schließen', 'Close')) + '">×</button>';
         el.querySelector('button').onclick = function () { el.remove(); try { sessionStorage.setItem('rc-offer-off', d.code); } catch (e) {} };
         document.body.appendChild(el);

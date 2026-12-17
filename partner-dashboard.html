@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Partner dashboard · Aewin Cards</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="app.css">
+<script>try{var s=localStorage.getItem('stamm-theme');if(s)document.documentElement.dataset.theme=s;}catch(e){}</script>
+<style>
+  .pd-wrap{max-width:1100px;margin:0 auto;padding:104px 20px 64px}
+  .pd-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+  .pd-head h1{font:600 clamp(28px,3.6vw,40px)/1.06 var(--f-d,var(--f-b));margin:4px 0 0;letter-spacing:-.03em}
+  .pd-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+  .pd-kpi{background:var(--s1,#fff);border:1px solid var(--bd,rgba(0,0,0,.09));border-radius:18px;padding:18px 20px}
+  .pd-kpi span{display:block;font-size:12.5px;color:var(--tx-2);margin-bottom:6px}
+  .pd-kpi b{font:600 28px/1.1 var(--f-d,var(--f-b));letter-spacing:-.03em}
+  .pd-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:16px;margin-bottom:20px}
+  .pd-card{background:var(--s1,#fff);border:1px solid var(--bd,rgba(0,0,0,.09));border-radius:18px;padding:22px}
+  .pd-card h2{font:600 18px/1.2 var(--f-d,var(--f-b));margin:0 0 12px}
+  .pd-linkbox{display:flex;gap:8px;align-items:center;background:var(--bg,#F5F4F0);border:1px solid var(--bd,rgba(0,0,0,.12));border-radius:12px;padding:8px 8px 8px 14px}
+  .pd-linkbox code{flex:1;font:500 14px var(--f-m,monospace);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pd-msg{width:100%;box-sizing:border-box;min-height:92px;margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--bd,rgba(0,0,0,.12));background:var(--bg,#F5F4F0);color:var(--tx);font:400 14px/1.45 var(--f-b)}
+  .pd-bar{height:10px;border-radius:999px;background:var(--s2,rgba(0,0,0,.08));overflow:hidden;margin:10px 0 8px}
+  .pd-bar i{display:block;height:100%;width:58%;background:var(--brand,#EE3B1F);border-radius:999px}
+  .pd-table{width:100%;border-collapse:collapse;font-size:14px}
+  .pd-table th,.pd-table td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--bd,rgba(0,0,0,.08))}
+  .pd-table th{font:500 12px var(--f-m,monospace);text-transform:uppercase;color:var(--tx-2)}
+  .pd-pill{display:inline-block;padding:3px 9px;border-radius:999px;font:500 12px var(--f-b);background:rgba(21,128,61,.12);color:#15803D}
+  .pd-pill.t{background:rgba(201,148,15,.14);color:#9A6E04}
+  .pd-toast{position:fixed;right:20px;bottom:20px;background:#0B0B0D;color:#fff;padding:10px 16px;border-radius:12px;font:500 13.5px var(--f-b);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:99}
+  .pd-toast.show{opacity:1;transform:none}
+  @media(max-width:860px){.pd-kpis{grid-template-columns:1fr 1fr}.pd-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="fnav" id="nav">
+  <a class="brand" href="index.html"><span class="mk"></span>Aewin Cards</a>
+  <nav class="nlinks" id="nlinks" aria-label="Navigation"><span class="hl" id="nhl"></span><a href="features.html">Features</a><a href="app.html">Live demo</a><a href="industries.html">Industries</a><a href="pricing.html">Pricing</a><a href="partners.html" aria-current="page">Partners</a></nav>
+  <div class="nright">
+    <button class="ib" id="themeBtn" type="button" aria-label="Toggle theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="btn sm ghost" href="partner-join.html"><span class="lbl">Edit profile</span></a>
+  </div>
+</header>
+<main class="pd-wrap">
+  <div class="pd-head">
+    <div>
+      <div class="mono" style="color:var(--brand-ink,#C42E12)">Partner dashboard · Demo Preview</div>
+      <h1 id="pdWelcome">Welcome back, Partner</h1>
+    </div>
+    <a class="btn primary" href="partners.html#rechner"><span class="lbl">Open earnings calculator</span></a>
+  </div>
+
+  <div class="pd-kpis">
+    <div class="pd-kpi"><span>Visitors (30d)</span><b>248</b></div>
+    <div class="pd-kpi"><span>Signed-up shops</span><b>16</b></div>
+    <div class="pd-kpi"><span>Paying shops</span><b>12</b></div>
+    <div class="pd-kpi"><span>Monthly commission</span><b style="color:var(--brand-ink,#C42E12)">€158.76</b></div>
+  </div>
+
+  <div class="pd-grid">
+    <div class="pd-card">
+      <h2>Your referral link &amp; ready message</h2>
+      <div class="pd-linkbox"><code id="pdLink">https://aewincards.com/p/AEWIN10</code><button class="btn sm primary" type="button" id="copyLink"><span class="lbl">Copy link</span></button></div>
+      <textarea class="pd-msg" id="pdMsg" readonly></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap">
+        <span class="mono" style="color:var(--tx-2)">Code: <b id="pdCode" style="color:var(--tx)">AEWIN10</b> · 10% off for shops</span>
+        <button class="btn sm ghost" type="button" id="copyMsg"><span class="lbl">Copy message</span></button>
+      </div>
+    </div>
+    <div class="pd-card">
+      <h2>Level progress</h2>
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:20px">Silver · 30%</b><span style="font-size:13px;color:var(--tx-2)">12 / 15 to Gold</span></div>
+      <div class="pd-bar"><i></i></div>
+      <p style="font-size:13.5px;color:var(--tx-2);margin:0 0 16px">3 more paying shops (or 1 Business plan shop) unlocks <b>Gold (35% + €250 bonus)</b>.</p>
+      <div style="padding-top:14px;border-top:1px solid var(--bd,rgba(0,0,0,.08));font-size:13.5px;color:var(--tx-2)">
+        <b style="color:var(--tx);display:block;margin-bottom:4px">Next payout</b>
+        €158.76 scheduled · Stripe / Bank transfer
+      </div>
+    </div>
+  </div>
+
+  <div class="pd-card" style="overflow-x:auto">
+    <h2>Recent referred shops (sample preview)</h2>
+    <table class="pd-table">
+      <thead><tr><th>Shop</th><th>Plan</th><th>Status</th><th>Your share / mo</th></tr></thead>
+      <tbody>
+        <tr><td>Studio North Barber</td><td>Business (€149)</td><td><span class="pd-pill">Paying</span></td><td><b>€40.23</b></td></tr>
+        <tr><td>Brew House Café</td><td>Pro (€49)</td><td><span class="pd-pill">Paying</span></td><td><b>€13.23</b></td></tr>
+        <tr><td>Crust &amp; Co Bakery</td><td>Start (€39)</td><td><span class="pd-pill">Paying</span></td><td><b>€10.53</b></td></tr>
+        <tr><td>Peak Auto Detailing</td><td>Pro (€49)</td><td><span class="pd-pill t">Trial (18d left)</span></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+<div class="pd-toast" id="pdToast">Copied!</div>
+<script src="site.js"></script>
+<script>
+boot();
+(function(){
+  var prof = {};
+  try { prof = JSON.parse(localStorage.getItem('aewin-partner-profile') || '{}'); } catch(e){}
+  var name = prof.name || 'Partner';
+  var code = (prof.code || 'AEWIN10').toUpperCase();
+  var link = 'https://aewincards.com/p/' + code;
+  document.getElementById('pdWelcome').textContent = 'Welcome back, ' + name;
+  document.getElementById('pdCode').textContent = code;
+  document.getElementById('pdLink').textContent = link;
+  document.getElementById('pdMsg').value = 'Hey! You know the paper stamp card? Aewin Cards puts it straight in Apple & Google Wallet — zero app needed, and you can send lock-screen reminders to bring regulars back. Try 30 days free + get 10% off for 12 months with my link: ' + link;
+  var toast = function(m){ var t = document.getElementById('pdToast'); t.textContent = m; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); }, 1800); };
+  document.getElementById('copyLink').onclick = function(){ navigator.clipboard && navigator.clipboard.writeText(link); toast('Link copied!'); };
+  document.getElementById('copyMsg').onclick = function(){ navigator.clipboard && navigator.clipboard.writeText(document.getElementById('pdMsg').value); toast('Message copied!'); };
+})();
+</script>
+</body>
+</html>

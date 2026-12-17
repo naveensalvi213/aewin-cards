@@ -27,10 +27,7 @@ function langPath(l){ const alt = document.querySelector(`link[rel="alternate"][
   let p = location.pathname.replace(/^\/(de|en|fr|it|es|pt|nl|pl|cs|sk|hu|hr|sl|ro|tr|ru)(?=\/|$)/, '') || '/';
   if (LEGAL_PAGES.includes(p.slice(1))) return (l === 'de' ? '' : '/' + l) + p + location.search + location.hash;   // legal texts: German original at /impressum
   return (l === ROOT_LANG ? '' : '/' + l) + (p === '/' && l !== ROOT_LANG ? '' : p) + location.search + location.hash; }
-function cleanLinks(){ if (!i18nMulti()) return; const pre = L === ROOT_LANG ? '' : '/' + L;
-  document.querySelectorAll('a[href*=".html"]').forEach(a => { const m = a.getAttribute('href').match(/^([a-z0-9-]+)\.html(#.*)?$/); if (!m) return;
-    const to = m[1] === 'index' ? (pre || '/') : LEGAL_PAGES.includes(m[1]) ? (L === 'de' ? '' : '/' + L) + '/' + m[1] : pre + '/' + ((window.RC_SLUGS || {})[m[1]] || m[1]);
-    a.setAttribute('href', to + (m[2] || '')); }); }
+function cleanLinks(){ /* Disabled for offline & GitHub Pages compatibility: keep relative .html links intact */ }
 function i18nApply(){
   document.documentElement.lang = L;
   document.querySelectorAll('[data-en]').forEach(el => { if (el.dataset.de === undefined) el.dataset.de = el.innerHTML; el.innerHTML = T(el.dataset.de, el.dataset.en); });
@@ -61,16 +58,7 @@ function fitNav(){ const n = $('nav'), nl = $('nlinks'); if (!n || !nl) return; 
 addEventListener('resize', () => fitNav()); addEventListener('load', () => { fitNav(); const n = $('nav'); if (n && window.MutationObserver) new MutationObserver(() => { fitNav(); setTimeout(fitNav, 500); }).observe(n, {attributes: true, attributeFilter: ['class']}); }); if (document.fonts) document.fonts.ready.then(() => fitNav());
 /* Language hint: a visitor whose browser speaks another of our languages (and who hasn't chosen one) gets a one-tap switch.
    No automatic redirect here on purpose: search engines must always see the page in its own language. */
-function langHint(){ if (!i18nMulti() || store.get('stamm-lang') || /(?:^|; )rc-lang=/.test(document.cookie)) return;
-  const pick = (navigator.languages || [navigator.language || '']).map(x => String(x).slice(0, 2).toLowerCase()).find(x => AVAIL.includes(x));
-  if (!pick || pick === L || store.get('rc-hint-off')) return;
-  const st = document.createElement('style'); st.textContent = '.lhint{position:fixed;z-index:90;right:16px;top:78px;display:flex;align-items:center;gap:4px;padding:5px 5px 5px 14px;border-radius:999px;background:var(--tx);color:var(--bg);font:500 14px/1 var(--f-b);box-shadow:0 10px 30px -10px rgba(0,0,0,.45);animation:lhin .4s both}.lhint a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;padding:6px 4px}.lhint button{width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;opacity:.6;font-size:15px}.lhint button:hover{opacity:1}@keyframes lhin{from{opacity:0;transform:translateY(-8px)}}';
-  document.head.appendChild(st);
-  const d = document.createElement('div'); d.className = 'lhint'; d.setAttribute('lang', pick);
-  d.innerHTML = `<a href="${langPath(pick)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>${LANGS[pick]} →</a><button type="button" aria-label="✕">✕</button>`;
-  d.querySelector('a').onclick = () => { store.set('stamm-lang', pick); try { document.cookie = 'rc-lang=' + pick + ';path=/;max-age=31536000;samesite=lax'; } catch(e){} };
-  d.querySelector('button').onclick = () => { store.set('rc-hint-off', '1'); d.remove(); };
-  document.body.appendChild(d); }
+function langHint(){ /* Disabled for local/GitHub Pages clone */ }
 function i18nInit(){ langMenu(); langHint();
   // the language of the website pages a visitor reads: the signup, login and dashboard open in it (cookie until the browser closes)
   if (i18nMulti()) { try { document.cookie = 'rc-site=' + L + ';path=/;samesite=lax'; } catch(e){} }
@@ -135,6 +123,17 @@ cmpLabels(); onLang.push(cmpLabels);
     b.addEventListener('pointerleave', () => { b.style.transform = ''; if (lbl) lbl.style.transform = ''; }); });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  // Guarantee reveal elements (.r8) never stay hidden when scrolling quickly or inside iframes
+  const revealPassedR8 = () => {
+    const vh = innerHeight || 900;
+    document.querySelectorAll('.r8:not(.in)').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 1.1) el.classList.add('in');
+    });
+  };
+  addEventListener('scroll', revealPassedR8, {passive:true});
+  addEventListener('load', () => { revealPassedR8(); setTimeout(revealPassedR8, 400); });
+  setTimeout(revealPassedR8, 120);
   document.querySelectorAll('.tile,.spot').forEach(t => t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
   applyStatic(); onLang.forEach(f => f()); i18nInit();
   if (document.fonts) document.fonts.ready.then(() => onLang.forEach(f => f()));
