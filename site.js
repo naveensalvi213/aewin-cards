@@ -27,7 +27,7 @@ function langPath(l){ const alt = document.querySelector(`link[rel="alternate"][
   let p = location.pathname.replace(/^\/(de|en|fr|it|es|pt|nl|pl|cs|sk|hu|hr|sl|ro|tr|ru)(?=\/|$)/, '') || '/';
   if (LEGAL_PAGES.includes(p.slice(1))) return (l === 'de' ? '' : '/' + l) + p + location.search + location.hash;   // legal texts: German original at /impressum
   return (l === ROOT_LANG ? '' : '/' + l) + (p === '/' && l !== ROOT_LANG ? '' : p) + location.search + location.hash; }
-function cleanLinks(){ /* Disabled for offline & GitHub Pages compatibility: keep relative .html links intact */ }
+function cleanLinks(){ /* disabled for GitHub Pages & offline */ }
 function i18nApply(){
   document.documentElement.lang = L;
   document.querySelectorAll('[data-en]').forEach(el => { if (el.dataset.de === undefined) el.dataset.de = el.innerHTML; el.innerHTML = T(el.dataset.de, el.dataset.en); });
@@ -58,7 +58,7 @@ function fitNav(){ const n = $('nav'), nl = $('nlinks'); if (!n || !nl) return; 
 addEventListener('resize', () => fitNav()); addEventListener('load', () => { fitNav(); const n = $('nav'); if (n && window.MutationObserver) new MutationObserver(() => { fitNav(); setTimeout(fitNav, 500); }).observe(n, {attributes: true, attributeFilter: ['class']}); }); if (document.fonts) document.fonts.ready.then(() => fitNav());
 /* Language hint: a visitor whose browser speaks another of our languages (and who hasn't chosen one) gets a one-tap switch.
    No automatic redirect here on purpose: search engines must always see the page in its own language. */
-function langHint(){ /* Disabled for local/GitHub Pages clone */ }
+function langHint(){ /* disabled */ }
 function i18nInit(){ langMenu(); langHint();
   // the language of the website pages a visitor reads: the signup, login and dashboard open in it (cookie until the browser closes)
   if (i18nMulti()) { try { document.cookie = 'rc-site=' + L + ';path=/;samesite=lax'; } catch(e){} }

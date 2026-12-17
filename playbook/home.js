@@ -24,7 +24,7 @@
     body.innerHTML = `<div class="pbk-sig"><span>${esc(pb.ui.sig)}</span><b>${esc(sig.t)}</b><p>${esc(sig.d)}</p></div>
       <ol class="pbk-list">${plays.map((k) => `<li><i aria-hidden="true">${tick}</i><div><b>${esc(fill(pb.plays[k].t, v))}</b><p>${esc(fill(pb.plays[k].d, v))}</p><em>${esc(pb.auto.includes(k) ? pb.ui.on : pb.ui.later)}</em></div></li>`).join('')}</ol>
       <div class="pbk-ask"><b>${esc(pb.plays.ask.t)}</b><p>${esc(fill(pb.plays.ask.d, v))}</p></div><p class="pbk-src">${esc(pb.ui.src)}</p>`;
-    if (go) go.href = '/signup?industry=' + cur;
+    if (go) go.href = 'signup.html?industry=' + cur;
   }
   sel.onchange = () => { cur = +sel.value; paint(); };
   options(); paint();
