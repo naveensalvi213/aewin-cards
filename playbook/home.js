@@ -9,7 +9,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const fill = (s, v) => String(s || '').replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
   const cache = {};
-  const load = (l) => cache[l] || (cache[l] = new Promise((res) => { const s = document.createElement('script'); s.src = '/playbook/' + l + '.js?v=175';
+  const load = (l) => cache[l] || (cache[l] = new Promise((res) => { const s = document.createElement('script'); s.src = (document.querySelector('meta[name="rc-base"]')?.content || '') + 'playbook/' + l + '.js?v=175';
     s.onload = () => res(window.RC_PB && window.RC_PB.lang === l ? window.RC_PB : null); s.onerror = () => res(null); document.head.appendChild(s); })).then((pb) => pb || (l !== 'en' ? load('en') : null));
   let cur = 4;   // cafés: the most common first visitor
   try { const q = new URLSearchParams(location.search).get('industry'); if (q && /^\d+$/.test(q) && INDUSTRIES[+q]) cur = +q; } catch (e) {}

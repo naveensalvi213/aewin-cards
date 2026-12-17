@@ -38,7 +38,7 @@ function i18nApply(){
 }
 function setLang(l, remember = true){ if (!AVAIL.includes(l)) return;
   if (remember) { store.set('stamm-lang', l); try { document.cookie = 'rc-lang=' + l + ';path=/;max-age=31536000;samesite=lax'; } catch(e){} }
-  if (i18nMulti()) { if (l !== L) location.href = langPath(l); return; }
+  /* in-place switch on GitHub Pages */
   loadDict(l).then(() => { L = l; applyStatic(); onLang.forEach(f => f()); }); }
 function langMenu(){ const btn = $('langBtn'); if (!btn || btn.dataset.menu) return; btn.dataset.menu = '1';
   const m = document.createElement('div'); m.className = 'lmenu'; m.setAttribute('role', 'menu');
