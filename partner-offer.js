@@ -1,5 +1,5 @@
-/* r193 · the partner offer on the website. A visitor who came through a partner's link (aewincards.com/p/CODE, cookie rc-ref)
-   or a link with ?partner=CODE sees a slim bar: the discount, who recommended Aewin Cards, and the way to sign up.
+/* r193 · the partner offer on the website. A visitor who came through a partner's link (aewinautomates.com/p/CODE, cookie rc-ref)
+   or a link with ?partner=CODE sees a slim bar: the discount, who recommended Aewin Automates, and the way to sign up.
    The code itself is applied on the sign-up page. Nothing is shown for unknown or paused codes. */
 (function () {
   var URL_ = 'https://alqcuqhkgvcnmatxalws.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFscWN1cWhrZ3Zjbm1hdHhhbHdzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMjAwNTYsImV4cCI6MjEwOTc5NjA1Nn0.51bjiUCVRQvBfwneXiybB66EJyURto72VEl5f2xSMSE';

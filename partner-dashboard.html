@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Partner dashboard · Aewin Cards</title>
+<title>Partner dashboard · Aewin Automates</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="app.css">
@@ -37,7 +37,7 @@
 </head>
 <body>
 <header class="fnav" id="nav">
-  <a class="brand" href="index.html"><span class="mk"></span>Aewin Cards</a>
+  <a class="brand" href="index.html"><span class="mk"></span>Aewin Automates</a>
   <nav class="nlinks" id="nlinks" aria-label="Navigation"><span class="hl" id="nhl"></span><a href="features.html">Features</a><a href="app.html">Live demo</a><a href="industries.html">Industries</a><a href="pricing.html">Pricing</a><a href="partners.html" aria-current="page">Partners</a></nav>
   <div class="nright">
     <button class="ib" id="themeBtn" type="button" aria-label="Toggle theme">
@@ -66,7 +66,7 @@
   <div class="pd-grid">
     <div class="pd-card">
       <h2>Your referral link &amp; ready message</h2>
-      <div class="pd-linkbox"><code id="pdLink">https://aewincards.com/p/AEWIN10</code><button class="btn sm primary" type="button" id="copyLink"><span class="lbl">Copy link</span></button></div>
+      <div class="pd-linkbox"><code id="pdLink">https://aewinautomates.com/p/AEWIN10</code><button class="btn sm primary" type="button" id="copyLink"><span class="lbl">Copy link</span></button></div>
       <textarea class="pd-msg" id="pdMsg" readonly></textarea>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap">
         <span class="mono" style="color:var(--tx-2)">Code: <b id="pdCode" style="color:var(--tx)">AEWIN10</b> · 10% off for shops</span>
@@ -107,11 +107,11 @@ boot();
   try { prof = JSON.parse(localStorage.getItem('aewin-partner-profile') || '{}'); } catch(e){}
   var name = prof.name || 'Partner';
   var code = (prof.code || 'AEWIN10').toUpperCase();
-  var link = 'https://aewincards.com/p/' + code;
+  var link = 'https://aewinautomates.com/p/' + code;
   document.getElementById('pdWelcome').textContent = 'Welcome back, ' + name;
   document.getElementById('pdCode').textContent = code;
   document.getElementById('pdLink').textContent = link;
-  document.getElementById('pdMsg').value = 'Hey! You know the paper stamp card? Aewin Cards puts it straight in Apple & Google Wallet — zero app needed, and you can send lock-screen reminders to bring regulars back. Try 30 days free + get 10% off for 12 months with my link: ' + link;
+  document.getElementById('pdMsg').value = 'Hey! You know the paper stamp card? Aewin Automates puts it straight in Apple & Google Wallet — zero app needed, and you can send lock-screen reminders to bring regulars back. Try 30 days free + get 10% off for 12 months with my link: ' + link;
   var toast = function(m){ var t = document.getElementById('pdToast'); t.textContent = m; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); }, 1800); };
   document.getElementById('copyLink').onclick = function(){ navigator.clipboard && navigator.clipboard.writeText(link); toast('Link copied!'); };
   document.getElementById('copyMsg').onclick = function(){ navigator.clipboard && navigator.clipboard.writeText(document.getElementById('pdMsg').value); toast('Message copied!'); };

@@ -1,4 +1,4 @@
-/* Aewin Cards · mystery rewards, full screen: wheel of fortune, scratch card, gift box, pick a card.
+/* Aewin Automates · mystery rewards, full screen: wheel of fortune, scratch card, gift box, pick a card.
    The prize is decided by the server (o.draw); the game only reveals it. Every round wins, the chances can be shown.
      rcGame({ game: 'wheel'|'scratch'|'box'|'cards', prizes: [{id, name, w}], lang, cfg, R, who: 'customer'|'team',
               draw: async () => ({id, name}), showOdds, onDone(prize), onClose })

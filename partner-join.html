@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Become a partner · Aewin Cards</title>
-<meta name="description" content="Join the Aewin Cards Partner Program in 3 minutes. Earn 25–40% recurring commission for 24 months.">
+<title>Become a partner · Aewin Automates</title>
+<meta name="description" content="Join the Aewin Automates Partner Program in 3 minutes. Earn 25–40% recurring commission for 24 months.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 <script>try{var s=localStorage.getItem('stamm-theme');if(s)document.documentElement.dataset.theme=s;}catch(e){}</script>
@@ -53,9 +53,9 @@
 <div class="pj-shell">
   <aside class="pj-left">
     <div>
-      <a class="brand" href="index.html"><span class="mk"></span>Aewin Cards</a>
+      <a class="brand" href="index.html"><span class="mk"></span>Aewin Automates</a>
       <div class="mono" style="margin-top:32px;color:#FF6A4A">Partner program</div>
-      <h1>Recommend Aewin Cards. <em>Earn every month.</em></h1>
+      <h1>Recommend Aewin Automates. <em>Earn every month.</em></h1>
       <div class="pj-tiers">
         <div class="pj-tier"><b>Partner</b><span>25%</span><small>+ €50 bonus · from 1st shop</small></div>
         <div class="pj-tier"><b>Silver</b><span>30%</span><small>+ €100 bonus · from 5 shops</small></div>
@@ -109,7 +109,7 @@
             <option>Tax or business advisor</option>
             <option>Creator or influencer</option>
             <option>Association, network or community</option>
-            <option>I use Aewin Cards myself</option>
+            <option>I use Aewin Automates myself</option>
             <option>Something else</option>
           </select>
         </div>
@@ -122,7 +122,7 @@
       </div>
 
       <div class="pj-pane" data-p="2">
-        <h2>How will you share Aewin Cards?</h2>
+        <h2>How will you share Aewin Automates?</h2>
         <p class="sub">Helps us tailor your ready-to-send templates.</p>
         <div class="pj-field">
           <label for="pChannel">Main channel</label>
@@ -147,7 +147,7 @@
         <h2>Pick your partner code.</h2>
         <p class="sub">Shops get 10% off for 12 months with your link or code.</p>
         <div class="pj-field"><label for="pCode">Your code (4–16 letters/numbers)</label><input id="pCode" type="text" value="AEWIN10" maxlength="16" style="text-transform:uppercase;font-family:var(--f-m,monospace);letter-spacing:.08em"></div>
-        <div class="pj-code-prev">Your link: <b id="pLinkPrev">aewincards.com/p/AEWIN10</b></div>
+        <div class="pj-code-prev">Your link: <b id="pLinkPrev">aewinautomates.com/p/AEWIN10</b></div>
         <label style="display:flex;align-items:flex-start;gap:10px;margin:18px 0 0;font-size:13.5px;color:var(--tx-2);cursor:pointer">
           <input type="checkbox" id="pTerms" checked style="margin-top:3px;width:auto">
           <span>I accept the <a href="partner-terms.html" style="color:var(--tx)">partner terms</a> (free, no targets, cancel anytime).</span>
@@ -176,7 +176,7 @@ boot();
   var syncPrev = function(){
     var c = (document.getElementById('pCode').value || 'AEWIN10').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16) || 'AEWIN10';
     document.getElementById('pCode').value = c;
-    document.getElementById('pLinkPrev').textContent = 'aewincards.com/p/' + c;
+    document.getElementById('pLinkPrev').textContent = 'aewinautomates.com/p/' + c;
   };
   document.getElementById('pCode').addEventListener('input', syncPrev);
   document.getElementById('next1').onclick = function(){

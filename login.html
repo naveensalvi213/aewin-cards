@@ -5,8 +5,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Log in · Aewin Cards</title>
-<meta name="description" content="Log in to your Aewin Cards dashboard to manage digital stamp cards, customers, and campaigns.">
+<title>Log in · Aewin Automates</title>
+<meta name="description" content="Log in to your Aewin Automates dashboard to manage digital stamp cards, customers, and campaigns.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 <script>try{var s=localStorage.getItem('stamm-theme');if(s)document.documentElement.dataset.theme=s;}catch(e){}</script>
@@ -71,7 +71,7 @@
 <div class="au-shell">
   <aside class="au-left">
     <div>
-      <a class="brand" href="index.html"><span class="mk"></span>Aewin Cards</a>
+      <a class="brand" href="index.html"><span class="mk"></span>Aewin Automates</a>
       <h2>Your regulars, <em>one tap away.</em></h2>
       <p class="lead">Check today’s stamps, launch a win-back message, and update your Apple &amp; Google Wallet card in seconds.</p>
       <div class="au-wcard" aria-hidden="true">
@@ -195,7 +195,7 @@ boot();
     if (saved.email) document.getElementById('lEmail').value = saved.email;
   } catch(e){}
 
-  document.getElementById('googleLoginBtn').onclick = function(){ goDash('google-demo@aewincards.com'); };
+  document.getElementById('googleLoginBtn').onclick = function(){ goDash('google-demo@aewinautomates.com'); };
   document.getElementById('loginForm').onsubmit = function(e){
     e.preventDefault();
     var em = document.getElementById('lEmail').value.trim();

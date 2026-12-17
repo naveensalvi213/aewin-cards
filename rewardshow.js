@@ -1,4 +1,4 @@
-/* Aewin Cards · the reward moment, full screen.
+/* Aewin Automates · the reward moment, full screen.
    One choreography for every screen the customer can see: the counter station, the team's phone (turned to the customer)
    and the customer's own card page. Built on the website renderer (paintApple, paintRewardCard, rwEffect, rwPalette).
      rcShow({ cfg, R, name, visits, reward, lang, mode: 'unlock' | 'redeem' | 'ticket', bonus, who: 'station' | 'team' | 'customer', auto, onClose })

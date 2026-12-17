@@ -1,4 +1,4 @@
-/* Aewin Cards dashboard prototype: state, shell, overview, customers, stamping.
+/* Aewin Automates dashboard prototype: state, shell, overview, customers, stamping.
    The card, stamps and station use the same renderer as the website, so what the site promises is what the product shows. */
 const KEY = 'stamm-demo-v3';
 const ICON = {
@@ -97,7 +97,7 @@ function lineChart(series, opts = {}){ const W = 640, H = 220, P = 8, max = Math
 { const st = document.createElement('style'); st.textContent = '@keyframes draw{to{stroke-dashoffset:0}}'; document.head.appendChild(st); }
 
 /* ---------- OVERVIEW ---------- */
-view('home', 'home', 'Übersicht', 'Overview', '', 'Was Aewin Cards diesen Monat für dich verdient hat.', 'What Aewin Cards earned for you this month.', el => {
+view('home', 'home', 'Übersicht', 'Overview', '', 'Was Aewin Automates diesen Monat für dich verdient hat.', 'What Aewin Automates earned for you this month.', el => {
   const f = [.28, 1, 2.9][ST.period], risk = atRisk(), r = rng(7 + ST.period);
   const wk = Array.from({length:12}, (_, i) => Math.round((150 + i * 9 + r() * 40) * (ST.loc < 0 ? 1 : .4))), back = wk.map(v => Math.round(v * (.1 + r() * .06)));
   const active = ST.customers.length * 9 + 36, cards = Math.round(active * (ST.loc < 0 ? 1 : .38));
@@ -110,7 +110,7 @@ view('home', 'home', 'Übersicht', 'Overview', '', 'Was Aewin Cards diesen Monat
     <div class="a-kpi"><span class="mono">${T('Wiederkehrrate','Return rate')}</span><div class="v"><span class="roll" id="kRate">0</span> %</div><div class="d">▲ 6 %</div></div>
   </div>
   <div class="a-grid g21" style="margin-top:14px">
-    <div class="a-card"><div class="a-hd"><div><h2>${T('Besuche pro Woche','Visits per week')}</h2><p>${T('Alle Besuche und davon von Aewin Cards zurückgeholt','All visits and those brought back by Aewin Cards')}</p></div><div class="a-legend"><span><i style="background:var(--tx)"></i>${T('Alle','All')}</span><span><i style="background:var(--glow)"></i>${T('Zurückgeholt','Brought back')}</span></div></div>
+    <div class="a-card"><div class="a-hd"><div><h2>${T('Besuche pro Woche','Visits per week')}</h2><p>${T('Alle Besuche und davon von Aewin Automates zurückgeholt','All visits and those brought back by Aewin Automates')}</p></div><div class="a-legend"><span><i style="background:var(--tx)"></i>${T('Alle','All')}</span><span><i style="background:var(--glow)"></i>${T('Zurückgeholt','Brought back')}</span></div></div>
       ${lineChart([{d:wk, c:'var(--tx)'}, {d:back, c:'var(--glow)', fill:true}], {labels:wk.map((_, i) => 'KW' + (34 + i))})}</div>
     <div class="a-card"><div class="a-hd"><div><h2>${T('Gefährdet','At risk')}</h2><p>${T('Deutlich später dran als sonst','Much later than usual')}</p></div><span class="a-tag bad">${risk.length}</span></div>
       <div class="a-list" id="riskList">${risk.slice(0, 5).map(c => `<div class="a-row">${av(c)}<div class="t"><b>${esc(c.name)}</b><span>${TF('alle {0} Wo. · seit {1} Wo. weg', 'every {0} wks · away {1} wks', [Math.round(c.rhythm / 7), Math.round(c.last / 7)])}</span></div>${c.contacted ? `<span class="a-tag ok">${T('Gesendet','Sent')}</span>` : `<button class="a-btn p" data-wb="${c.id}" type="button">${T('Zurückholen','Win back')}</button>`}</div>`).join('') || `<div class="a-empty">${T('Niemand gefährdet. Stark!','Nobody at risk. Nice!')}</div>`}</div>
@@ -126,7 +126,7 @@ view('home', 'home', 'Übersicht', 'Overview', '', 'Was Aewin Cards diesen Monat
   const mx = AU[0][1]; $('topAuto').innerHTML = AU.map(a => `<div class="a-bar" style="grid-template-columns:150px minmax(0,1fr) 70px"><span>${a[0]}</span><i style="width:${a[1] / mx * 100}%"></i><b>${eur(a[1])}</b></div>`).join('');
   el.querySelectorAll('[data-wb]').forEach(b => b.onclick = () => winBack([cust(+b.dataset.wb)]));
   const all = $('allRisk'); if (all) all.onclick = () => winBack(atRisk().filter(c => !c.contacted));
-  $('toDash').onclick = () => download('Aewin Cards-bericht.csv', 'Woche;Besuche;Zurueckgeholt\n' + wk.map((v, i) => `KW${34 + i};${v};${back[i]}`).join('\n'));
+  $('toDash').onclick = () => download('Aewin Automates-bericht.csv', 'Woche;Besuche;Zurueckgeholt\n' + wk.map((v, i) => `KW${34 + i};${v};${back[i]}`).join('\n'));
   renderFeed();
 });
 VIEWS[VIEWS.length - 1].after = () => { loops.push(setInterval(() => { if (document.hidden) return; const r = Math.random(), c = ST.customers[Math.floor(Math.random() * ST.customers.length)];
@@ -156,7 +156,7 @@ view('customers', 'users', 'Kunden', 'Customers', '', 'Jeder Kunde, jeder Besuch
   el.querySelectorAll('#cf button').forEach(b => b.onclick = () => { cFilter = +b.dataset.f; rerender(); });
   const q = $('cq'); q.oninput = () => { cQuery = q.value; const pos = q.selectionStart; rerender(); const n = $('cq'); n.focus(); n.setSelectionRange(pos, pos); };
   el.querySelectorAll('tr[data-c]').forEach(tr => tr.onclick = () => openCustomer(+tr.dataset.c));
-  $('csv').onclick = () => download('Aewin Cards-kunden.csv', 'Name;Besuche;Stempel;Zuletzt (Tage);Umsatz\n' + list.map(c => `${c.name};${c.visits};${c.stamps};${c.last};${c.spent}`).join('\n'));
+  $('csv').onclick = () => download('Aewin Automates-kunden.csv', 'Name;Besuche;Stempel;Zuletzt (Tage);Umsatz\n' + list.map(c => `${c.name};${c.visits};${c.stamps};${c.last};${c.spent}`).join('\n'));
 });
 function openCustomer(id){ const c = cust(id), d = $('drawer'), full = c.stamps >= ST.card.total;
   d.innerHTML = `<div class="a-hd"><div style="display:flex;align-items:center;gap:12px">${av(c)}<div><h2 style="font:500 20px/1.1 var(--f-d)">${esc(c.name)}</h2><p>${T('Kunde seit','Customer for')} ${Math.round(c.joined / 30)} ${T('Monaten','months')} · ${ST.locations[c.loc].name}</p></div></div><button class="a-btn" id="dx" type="button" aria-label="Schließen">✕</button></div>
