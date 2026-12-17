@@ -1,4 +1,4 @@
-/* regularcards scenes: real shop photos with the live product drawn on the tablet screen.
+/* Aewin Cards scenes: real shop photos with the live product drawn on the tablet screen.
    The photos only contain blank, powered-off screens. The stamp station UI is drawn here with the same renderer
    as the designer and projected onto the measured screen corners (homography → CSS matrix3d).
    The customer side (Wallet card + lock-screen notification) floats next to the photo as crisp UI. Needs renderer.js. */

@@ -1,4 +1,4 @@
-/* regularcards dashboard prototype: card, signup page, campaigns, programs, growth, setup. */
+/* Aewin Cards dashboard prototype: card, signup page, campaigns, programs, growth, setup. */
 
 /* ---------- CAMPAIGNS ---------- */
 const AUTO = () => [
@@ -88,15 +88,15 @@ view('signup', 'page', 'Anmeldeseite', 'Signup page', 'setup', 'Die Seite, die s
     <div class="a-swrow"><div><b>${T('Telefon abfragen','Ask for phone')}</b><span>${T('Optional','Optional')}</span></div><button class="mini-sw" data-b="phone" aria-pressed="${s.phone}" type="button"></button></div>
     <div class="a-grid g2" style="gap:10px;margin-top:14px"><label class="a-field"><span>${T('Öffnungszeiten','Opening hours')}</span><input class="a-in" data-s="hours" value="${esc(s.hours)}"></label><label class="a-field"><span>Instagram</span><input class="a-in" data-s="insta" value="${esc(s.insta)}"></label></div>
     <label class="a-field"><span>${T('Adresse','Address')}</span><input class="a-in" data-s="addr" value="${esc(s.addr)}"></label>
-    <div class="a-swrow"><div><b>White-Label <span class="a-tag">Pro</span></b><span>${T('Ohne regularcards-Branding, unter deiner Domain','No regularcards branding, on your own domain')}</span></div><button class="mini-sw" data-b="whiteLabel" aria-pressed="${s.whiteLabel}" type="button"></button></div>
+    <div class="a-swrow"><div><b>White-Label <span class="a-tag">Pro</span></b><span>${T('Ohne Aewin Cards-Branding, unter deiner Domain','No Aewin Cards branding, on your own domain')}</span></div><button class="mini-sw" data-b="whiteLabel" aria-pressed="${s.whiteLabel}" type="button"></button></div>
     <label class="a-field" style="margin-top:12px"><span>${T('Eigene Domain','Own domain')}</span><input class="a-in" data-s="domain" value="${esc(s.domain)}" ${s.whiteLabel ? '' : 'disabled'}></label>
     <div style="display:flex;gap:8px"><button class="a-btn p" id="poster" type="button">${T('Theken-Poster (PDF) herunterladen','Download counter poster (PDF)')}</button></div></div>
   <div class="a-prev"><div class="a-phone"><div class="in" id="suPrev"></div></div></div></div>`;
   const draw = () => { const k = CFG(); $('suPrev').innerHTML = `<div class="su-cover" style="background:${k.bg}"><img src="${iconURL(k)}" alt="" style="width:58px;height:58px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.2)"></div>
-    <div class="su-body"><div style="font-size:10px;color:#999;text-align:center">${s.whiteLabel ? esc(s.domain) : 'regularcards.com/' + esc(k.shop.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}</div><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p>
+    <div class="su-body"><div style="font-size:10px;color:#999;text-align:center">${s.whiteLabel ? esc(s.domain) : 'Aewin Cards.com/' + esc(k.shop.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}</div><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p>
     <div class="su-in">${T('Vorname','First name')}</div>${s.birthday ? `<div class="su-in">${T('Geburtstag (TT.MM.)','Birthday (DD.MM.)')}</div>` : ''}${s.email ? `<div class="su-in">${T('E-Mail (optional)','Email (optional)')}</div>` : ''}${s.phone ? `<div class="su-in">${T('Telefon (optional)','Phone (optional)')}</div>` : ''}
     <div class="su-wal"><span> Wallet</span><span>Google Wallet</span></div>${s.welcome ? `<div style="text-align:center;font-size:11px;color:${k.glow};font-weight:600">${T('+ 1 Willkommens-Stempel','+ 1 welcome stamp')}</div>` : ''}
-    <div class="su-meta"><span>🕒 ${esc(s.hours)}</span><span>📍 ${esc(s.addr)}</span><span>${esc(s.insta)}</span></div></div>${s.whiteLabel ? '' : '<div class="su-foot">Powered by regularcards</div>'}`; };
+    <div class="su-meta"><span>🕒 ${esc(s.hours)}</span><span>📍 ${esc(s.addr)}</span><span>${esc(s.insta)}</span></div></div>${s.whiteLabel ? '' : '<div class="su-foot">Powered by Aewin Cards</div>'}`; };
   draw();
   el.querySelectorAll('[data-s]').forEach(i => i.oninput = () => { s[i.dataset.s] = i.value; save(); draw(); });
   el.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { s[b.dataset.b] = !s[b.dataset.b]; save(); rerender(); });
@@ -141,7 +141,7 @@ view('referral', 'gift', 'Freunde werben', 'Bring a friend', 'grow', 'Kunden bri
   el.innerHTML = `<div class="a-grid g4"><div class="a-kpi"><span class="mono">${T('Einladungen','Invites')}</span><div class="v">${r.invites}</div></div><div class="a-kpi"><span class="mono">${T('Neue Kunden','New customers')}</span><div class="v">${r.newc}</div><div class="d">▲ 8</div></div><div class="a-kpi"><span class="mono">${T('Umsatz durch Freunde','Revenue from friends')}</span><div class="v">${eur(r.newc * 35)}</div></div><div class="a-kpi"><span class="mono">${T('Kosten pro Neukunde','Cost per new customer')}</span><div class="v">${r.bonus * 2} ${T('Stempel','stamps')}</div></div></div>
   <div class="a-grid g2" style="margin-top:14px"><div class="a-card"><div class="a-hd"><h2>${T('Einstellungen','Settings')}</h2><button class="mini-sw" id="ron" aria-pressed="${r.on}" type="button"></button></div>
     <div class="a-swrow"><div><b>${T('Bonus für beide','Bonus for both')}</b><span>${T('Wenn der Freund seinen ersten Stempel holt','When the friend gets their first stamp')}</span></div><div class="a-step"><button id="rm" type="button">−</button><b>${r.bonus}</b><button id="rp" type="button">+</button></div></div>
-    <div class="a-swrow"><div><b>${T('Link auf der Karte','Link on the card')}</b><span>regularcards.com/r/lena-m</span></div><span class="a-tag ok">${T('aktiv','active')}</span></div>
+    <div class="a-swrow"><div><b>${T('Link auf der Karte','Link on the card')}</b><span>Aewin Cards.com/r/lena-m</span></div><span class="a-tag ok">${T('aktiv','active')}</span></div>
     <p class="a-muted" style="margin-top:12px">${T('Der Bonus zählt erst beim echten Besuch, nicht beim Anmelden. So gibt es keine Fake-Konten.','The bonus only counts on a real visit, not on signup. No fake accounts.')}</p></div>
   <div class="a-card"><h2>${T('Top-Werber','Top referrers')}</h2><div class="a-list" style="margin-top:8px">${top.map(c => `<div class="a-row">${av(c)}<div class="t"><b>${esc(c.name)}</b><span>${c.refs} ${T('Freunde gebracht','friends brought')}</span></div><span class="a-res">${eur(c.refs * 35)}</span></div>`).join('')}</div></div></div>`;
   $('ron').onclick = () => { r.on = !r.on; save(); rerender(); };
@@ -224,7 +224,7 @@ view('settings', 'gear', 'Einstellungen', 'Settings', 'setup', 'Plan, Daten und 
   <div class="a-card"><h2>${T('Dashboard als App','Dashboard as an app')}</h2><p class="a-muted">${T('Auf dem Home-Bildschirm, ohne Adressleiste, mit einem Tipp beim Stempeln.','On the home screen, no address bar, one tap away from stamping.')}</p>
     <div class="a-tl" style="margin-top:12px"><div>iPhone<span>${T('Teilen, dann „Zum Home-Bildschirm“','Share, then “Add to Home Screen”')}</span></div><div>Android<span>${T('In Chrome öffnen, dann „App installieren“','Open in Chrome, then “Install app”')}</span></div></div></div>
   <div class="a-card"><h2>${T('Garantie','Guarantee')}</h2><p class="a-muted">${T('Nicht zufrieden? Innerhalb von 30 Tagen nach deiner ersten Zahlung bekommst du dein Geld zurück. Eine E-Mail genügt.','Not happy? Within 30 days of your first payment you get your money back. One email is enough.')}</p></div></div>`;
-  $('ex').onclick = () => download('regularcards-kunden.csv', 'Name;Besuche;Stempel;Umsatz\n' + ST.customers.map(c => `${c.name};${c.visits};${c.stamps};${c.spent}`).join('\n'));
+  $('ex').onclick = () => download('Aewin Cards-kunden.csv', 'Name;Besuche;Stempel;Umsatz\n' + ST.customers.map(c => `${c.name};${c.visits};${c.stamps};${c.spent}`).join('\n'));
   $('avv').onclick = () => toast(T('In der Demo nicht verfügbar','Not available in the demo'));
   el.querySelectorAll('[data-plan]').forEach(b => b.onclick = () => toast(TF('Wechsel zu {0} vorgemerkt', 'Switch to {0} noted', [b.dataset.plan])));
   $('rst').onclick = () => { try { localStorage.removeItem(KEY); } catch(e){} ST = freshState(); shell(); go('home'); toast(T('Demo zurückgesetzt','Demo reset')); };
@@ -235,7 +235,7 @@ view('more', 'more', 'Mehr', 'More', '', 'Alle Bereiche', 'All sections', el => 
   el.innerHTML = `<div class="a-more">${VIEWS.filter(v => v.grp).map(v => `<button class="a-nav" type="button" data-go2="${v.id}">${ico(v.icon)}<span>${T(v.de, v.en)}</span></button>`).join('')}</div>
     <div class="a-card" style="margin-top:14px"><div class="a-swrow"><div><b>${T('Standort','Location')}</b></div><select class="a-in" id="mloc" style="width:auto;height:36px">${`<option value="-1">${T('Alle','All')}</option>` + ST.locations.map((l, i) => `<option value="${i}" ${ST.loc === i ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select></div>
     <div class="a-swrow"><div><b>${T('Sprache & Design','Language & theme')}</b></div><div style="display:flex;gap:6px"><button class="a-btn" id="mlang" type="button">${LANGS[L]} ▾</button><button class="a-btn" id="mtheme" type="button">${T('Hell/Dunkel','Light/Dark')}</button></div></div>
-    <div class="a-swrow"><div><b>${T('Zur Website','To the website')}</b></div><a class="a-btn" href="/">regularcards.com →</a></div></div>`;
+    <div class="a-swrow"><div><b>${T('Zur Website','To the website')}</b></div><a class="a-btn" href="/">Aewin Cards.com →</a></div></div>`;
   el.querySelectorAll('[data-go2]').forEach(b => b.onclick = () => go(b.dataset.go2));
   $('mloc').onchange = e => { ST.loc = +e.target.value; save(); shell(); };
   $('mlang').onclick = e => { e.stopPropagation(); $('langBtn').click(); }; $('mtheme').onclick = () => $('themeBtn').click();

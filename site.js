@@ -1,4 +1,4 @@
-/* regularcards shared shell: language, theme, nav, helpers. Loaded before renderer.js and the page script. */
+/* Aewin Cards shared shell: language, theme, nav, helpers. Loaded before renderer.js and the page script. */
 const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e){} } };
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

@@ -1,4 +1,4 @@
-/* regularcards poster editor 2.0 — the counter poster shops print for the first signup.
+/* Aewin Cards poster editor 2.0 — the counter poster shops print for the first signup.
    Element model (logo, hero image, texts, QR, reward, shapes, stickers) rendered by one canvas renderer,
    so the preview is exactly what gets printed. Needs renderer.js + scene.js. */
 const PW = 600, PH = 848;

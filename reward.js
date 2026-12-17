@@ -1,4 +1,4 @@
-/* regularcards reward studio: each shop designs its own final-stamp moment.
+/* Aewin Cards reward studio: each shop designs its own final-stamp moment.
    Card finish, screen effect, finale animation, redeem ticket, message and thank-you stamps.
    Same code on the website, in the dashboard and on the customer's card page. Needs renderer.js + scene.js. */
 const RW_DEF = {finish:'gold', custom:'#7C3AED', effect:'stamps', anim:'flip', ticket:'holo', bonus:1, msg:'', title:'', power:2, sound:true, bgstyle:'dark'};

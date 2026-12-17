@@ -1,4 +1,4 @@
-/* regularcards product film: a ~30 s story drawn live from the real UI (Wallet card, station, notifications, reward).
+/* Aewin Cards product film: a ~30 s story drawn live from the real UI (Wallet card, station, notifications, reward).
    No video file: sharp at any size, bilingual, and personal (shop name + industry come from getCfg()).
    Needs renderer.js, scene.js and reward.js. mountFilm(root, getCfg) -> {destroy, restart} */
 function mountFilm(root, getCfg, opts = {}){
@@ -26,7 +26,7 @@ function mountFilm(root, getCfg, opts = {}){
     {d:3800, c:() => t('Papierkarten gehen <em>verloren</em>.', 'Paper cards get <em>lost</em>.')},
     {d:5600, c:() => t('Einmal scannen. Die Karte liegt <em>im Wallet</em>.', 'Scan once. The card lives <em>in the Wallet</em>.')},
     {d:6000, c:() => t('Jeder Besuch ein Stempel. <em>In einer Sekunde.</em>', 'Every visit, one stamp. <em>In one second.</em>')},
-    {d:5600, c:() => t('Bleibt jemand weg, holt regularcards ihn <em>zurück</em>.', 'Someone stays away? regularcards brings them <em>back</em>.')},
+    {d:5600, c:() => t('Bleibt jemand weg, holt Aewin Cards ihn <em>zurück</em>.', 'Someone stays away? Aewin Cards brings them <em>back</em>.')},
     {d:6000, c:() => t('Der letzte Stempel fühlt sich an wie ein <em>Gewinn</em>.', 'The last stamp feels like <em>a win</em>.')},
     {d:4400, c:() => { const s = getCfg().shop; return TF('{0}. <em>Bereit in 5 Minuten.</em>', '{0}. <em>Ready in 5 minutes.</em>', [esc2(s)]); }}];
   const esc2 = s => String(s || '').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
@@ -62,7 +62,7 @@ function mountFilm(root, getCfg, opts = {}){
     if (k > .4) { const d = E((k - .4) * 5), q = qs + 20, L2 = 26, x0 = w / 2 - q / 2, y0 = h * .36 - 10; c.globalAlpha = d; c.strokeStyle = '#FFD60A'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath();
       [[x0, y0, 1, 1], [x0 + q, y0, -1, 1], [x0, y0 + q, 1, -1], [x0 + q, y0 + q, -1, -1]].forEach(([px, py, ax, ay]) => { c.moveTo(px + ax * L2, py); c.lineTo(px, py); c.lineTo(px, py + ay * L2); }); c.stroke(); c.globalAlpha = 1; }
     c.restore();
-    if (k > .5 && k < .66) { c.beginPath(); rrect(c, PW / 2 - 190, 920, 380, 62, 31); c.fillStyle = '#FFD60A'; c.fill(); c.fillStyle = '#111'; c.textAlign = 'center'; c.font = `600 23px ${SANS}`; c.fillText(t('regularcards.com · Karte holen', 'regularcards.com · Get the card'), PW / 2, 960); }
+    if (k > .5 && k < .66) { c.beginPath(); rrect(c, PW / 2 - 190, 920, 380, 62, 31); c.fillStyle = '#FFD60A'; c.fill(); c.fillStyle = '#111'; c.textAlign = 'center'; c.font = `600 23px ${SANS}`; c.fillText(t('Aewin Cards.com · Karte holen', 'Aewin Cards.com · Get the card'), PW / 2, 960); }
     /* Add-to-Wallet sheet */
     const sh = E((k - .62) * 4); if (sh > 0) { const top = PH - sh * 1010; c.fillStyle = `rgba(0,0,0,${.5 * sh})`; c.fillRect(0, 0, PW, PH);
       c.fillStyle = '#1c1c1e'; c.beginPath(); rrect(c, 0, top, PW, 1100, 40); c.fill(); c.fillStyle = 'rgba(255,255,255,.25)'; c.beginPath(); rrect(c, PW / 2 - 36, top + 14, 72, 8, 4); c.fill();
